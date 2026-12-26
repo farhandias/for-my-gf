@@ -1,0 +1,18 @@
+/* Pembuka: tahan tombol untuk mempertemukan dua hati */
+.ldr-intro{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;text-align:center;overflow:hidden;background:radial-gradient(circle at 50% 40%,#fff6f9,#ffd3e3 60%,#ffb8d2);transition:opacity .9s,transform .9s,visibility .9s}
+.ldr-intro.is-done{opacity:0;transform:scale(1.12);visibility:hidden;pointer-events:none}
+.ldr-intro h2{font:700 clamp(2.1rem,8vw,3.4rem)/1.15 var(--font-title);color:var(--text-heading);max-width:14ch}
+.ldr-intro p{min-height:3.2em;max-width:32ch;line-height:1.6}
+.ldr-track{--p:0;position:relative;width:min(440px,92vw);height:96px}
+.ldr-track::before{content:"";position:absolute;left:28px;right:28px;top:34px;border-top:3px dashed var(--pink-accent-soft)}
+.ldr-heart{position:absolute;top:8px;width:56px;font-size:48px;line-height:56px;color:var(--pink-accent)}
+.ldr-heart small{display:block;font:500 .75rem/1.4 var(--font-body);color:var(--text-muted)}
+.ldr-a{left:calc(var(--p) * (50% - 48px))}
+.ldr-b{right:calc(var(--p) * (50% - 48px));color:var(--pink-accent-deep)}
+.ldr-intro button{font:600 1rem var(--font-body);border:0;border-radius:99px;padding:16px 30px;color:#fff;cursor:pointer;touch-action:none;-webkit-touch-callout:none;background:linear-gradient(90deg,var(--pink-accent-deep) var(--fill,0%),var(--pink-accent-soft) var(--fill,0%));box-shadow:0 10px 30px #c93b6855}
+.ldr-intro button:focus-visible{outline:3px solid var(--text-heading);outline-offset:4px}
+.ldr-intro.is-met .ldr-heart{animation:ldr-beat .8s ease-in-out infinite}
+.ldr-pop{position:fixed;z-index:120;pointer-events:none;white-space:nowrap;font:700 1.5rem var(--font-title);color:var(--pink-accent-deep);animation:ldr-pop 1.4s ease-out forwards}
+@keyframes ldr-beat{50%{transform:scale(1.25)}}
+@keyframes ldr-pop{from{opacity:1;transform:translate(-50%,-50%) scale(.6)}to{opacity:0;transform:translate(calc(-50% + var(--dx,0px)),calc(-50% + var(--dy,-90px))) scale(1.15)}}
+@media (prefers-reduced-motion:reduce){.ldr-pop{display:none}.ldr-intro.is-met .ldr-heart{animation:none}}

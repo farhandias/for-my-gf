@@ -1,0 +1,800 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Selamat Ulang Tahun, Sayanggggg</title>
+
+    <!-- Google Fonts: Dancing Script (judul) & Poppins (isi) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="intro.css" />
+  </head>
+  <body>
+    <!-- Latar Belakang Aurora Pink Pastel (Pure CSS) -->
+    <div class="aurora-bg" aria-hidden="true">
+      <div class="aurora-blob aurora-1"></div>
+      <div class="aurora-blob aurora-2"></div>
+      <div class="aurora-blob aurora-3"></div>
+      <div class="aurora-blob aurora-4"></div>
+    </div>
+
+    <!-- Lapisan Partikel Bokeh, Sparkle, Jejak Kursor & Kembang Api Hati (HTML5 Canvas) -->
+    <canvas id="particleCanvas" aria-hidden="true"></canvas>
+
+    <!-- Lapisan Hati & Kelopak Bunga Melayang -->
+    <div class="floating-petals" id="floatingPetals" aria-hidden="true"></div>
+
+    <!-- Tombol Kontrol Lagu Latar di Pojok Kanan Atas -->
+    <button
+      type="button"
+      id="bgMusicToggle"
+      class="music-control is-hidden"
+      aria-label="Putar atau jeda lagu latar"
+      title="Putar / Jeda Lagu"
+    >
+      <span class="music-bars" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+      </span>
+      <span class="music-label" id="bgMusicLabel">Musik</span>
+    </button>
+
+    <!-- Elemen Audio -->
+    <audio
+      id="bgMusic"
+      src="assets/TULUS - Jatuh Suka (Official Lyric Video).mp3"
+      loop
+      preload="auto"
+    ></audio>
+    <audio id="voiceNoteAudio" preload="metadata">
+      <source src="assets/vn1.ogg" type="audio/ogg" />
+      <source src="assets/voicenote.ogg" type="audio/ogg" />
+      <source src="assets/voicenote.mp3" type="audio/mpeg" />
+    </audio>
+
+    <!-- Notifikasi Halus (Toast) -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <!-- Lightbox Foto Kenangan -->
+    <div
+      class="photo-lightbox"
+      id="photoLightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-hidden="true"
+    >
+      <button
+        type="button"
+        class="lightbox-close"
+        id="lightboxClose"
+        aria-label="Tutup foto"
+      >
+        ✕
+      </button>
+      <div class="lightbox-frame">
+        <img id="lightboxImg" src="" alt="" />
+        <p class="lightbox-caption" id="lightboxCaption"></p>
+      </div>
+    </div>
+
+    <!-- Pembuka sebelum slide 1 -->
+    <div class="ldr-intro" id="ldrIntro">
+      <h2>Ada jarak di antara kita</h2>
+      <div class="ldr-track" id="ldrTrack" aria-hidden="true">
+        <span class="ldr-heart ldr-a">♥<small>aku</small></span>
+        <span class="ldr-heart ldr-b">♥<small>kamu</small></span>
+      </div>
+      <p id="ldrText" aria-live="polite">Tahan tombol di bawah, bantu aku sampai ke kamu.</p>
+      <button type="button" id="ldrHold">Tahan di sini</button>
+    </div>
+
+    <!-- Wadah Utama 11 Slide -->
+    <main class="slides-stage" id="slidesStage">
+      <!-- SLIDE 1: Pembukaan Interaktif (Amplop Bersegel Hati & Buka Hadiah) -->
+      <section class="slide active" data-slide="1" aria-hidden="false">
+        <div class="glass-card hero-card" data-tilt-card>
+          <div class="stagger-item envelope-stage">
+            <button
+              type="button"
+              class="envelope-btn"
+              id="envelopeTrigger"
+              aria-label="Ketuk amplop untuk membuka hadiah"
+            >
+              <span class="envelope-glow" aria-hidden="true"></span>
+              <span class="envelope-body">
+                <span class="envelope-card-peek" aria-hidden="true">
+                  <span class="peek-heart">♥</span>
+                </span>
+                <span class="envelope-flap" aria-hidden="true"></span>
+                <span class="envelope-pocket" aria-hidden="true"></span>
+                <span class="wax-seal" aria-hidden="true">
+                  <svg viewBox="0 0 32 32" fill="none">
+                    <path
+                      d="M16 26.8C16 26.8 5.5 20 5.5 12.2C5.5 8.6 8.3 6 11.6 6C13.6 6 15.2 7 16 8.6C16.8 7 18.4 6 20.4 6C23.7 6 26.5 8.6 26.5 12.2C26.5 20 16 26.8 16 26.8Z"
+                      fill="currentColor"
+                    />
+                  </svg>
+                </span>
+              </span>
+              <span class="envelope-hint">Tekan amplonya sayangg</span>
+            </button>
+          </div>
+
+          <h1 class="stagger-item slide-title">
+            Selamat Ulang Tahun, Sayanggg
+          </h1>
+
+          <p class="stagger-item slide-text">
+            Hari ini adalah hari spesial kamu, jadi aku bikinin ruang kecil ini
+            khusus buat nemenin kamu di usia kamu yang ke 20. Karena sekarang
+            aku belum bisa duduk tepat di depanmu dan ngucapin langsung, jadi
+            biar hadiah kecil ini dulu yang datang dan meluk kamu dari jauh.
+          </p>
+
+          <div class="stagger-item slide-actions">
+            <button
+              type="button"
+              class="btn-primary btn-shimmer"
+              id="openGiftBtn"
+            >
+              <span>Buka Hadiah</span>
+              <svg
+                class="btn-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8M2 7h20v5H2V7Zm10 15V7m0 0H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7Zm0 0h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7Z"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: Tentang Jarak & Waktu -->
+      <section class="slide" data-slide="2" aria-hidden="true">
+        <div class="glass-card" data-tilt-card>
+          <div class="stagger-item illustration-box">
+            <svg
+              class="ldr-bridge-svg"
+              viewBox="0 0 280 90"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                class="bridge-arc"
+                d="M36 62 C 95 14, 185 14, 244 62"
+                stroke="url(#bridgeGrad)"
+                stroke-width="2.5"
+                stroke-dasharray="6 6"
+                stroke-linecap="round"
+              />
+              <circle
+                cx="36"
+                cy="62"
+                r="10"
+                fill="#ff9ebb"
+                fill-opacity="0.35"
+              />
+              <circle cx="36" cy="62" r="5" fill="#e75480" />
+              <circle
+                cx="244"
+                cy="62"
+                r="10"
+                fill="#ff9ebb"
+                fill-opacity="0.35"
+              />
+              <circle cx="244" cy="62" r="5" fill="#e75480" />
+              <path
+                class="mini-spark"
+                d="M140 20 L143 26 L149 29 L143 32 L140 38 L137 32 L131 29 L137 26 Z"
+                fill="#ff6f9c"
+              />
+              <defs>
+                <linearGradient
+                  id="bridgeGrad"
+                  x1="36"
+                  y1="62"
+                  x2="244"
+                  y2="62"
+                  gradientUnits="userSpaceOnUse"
+                >
+                  <stop offset="0%" stop-color="#f4729b" />
+                  <stop offset="50%" stop-color="#ffb3c6" />
+                  <stop offset="100%" stop-color="#f4729b" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+
+          <h2 class="stagger-item slide-title">Tentang Kita dan Jarak</h2>
+
+          <p class="stagger-item slide-text">
+            Jujur, aku rasanya pengen banget hari ini bisa langsung ada di dekat
+            kamu sambil bawa kue dan hadiah kecil buat kamu, duduk di sebelahmu,
+            dan lihat senyuman kamu secara langsung. Tapi meskipun jarak masih
+            memisahkan langkah kita hari ini, aku nggak pernah merasa jauh dari
+            kamu. Di setiap jam yang berlalu di tempat aku sekarang, nama kamu
+            tetap jadi orang pertama yang selalu aku ingat.
+          </p>
+
+          <div class="stagger-item slide-actions">
+            <button type="button" class="btn-primary btn-shimmer btn-next">
+              <span>Lanjut</span>
+              <span class="arrow-icon" aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: Hal-Hal yang Disukai -->
+      <section class="slide" data-slide="3" aria-hidden="true">
+        <div class="glass-card wide-card" data-tilt-card>
+          <h2 class="stagger-item slide-title">
+            Hal-Hal Kecil yang Kusuka Darimu
+          </h2>
+
+          <div class="stagger-item feature-grid">
+            <button
+              type="button"
+              class="mini-glass mini-glass-btn"
+              data-pop-card
+            >
+              <span class="mini-emoji" aria-hidden="true">🌸</span>
+              <h3>Senyummu</h3>
+              <p>
+                Entah kenapa, senyuman kamu selalu punya cara sederhana buat
+                meredakan hari aku yang terasa berat. Bahkan ketika aku cuma
+                bisa melihatnya lewat layar, semuanya tetap terasa jauh lebih
+                baik.
+              </p>
+            </button>
+            <button
+              type="button"
+              class="mini-glass mini-glass-btn"
+              data-pop-card
+            >
+              <span class="mini-emoji" aria-hidden="true">🌷</span>
+              <h3>Sabarmu</h3>
+              <p>
+                Terimakasih karena kamu selalu sabar dengan sifat aku yang
+                nyebelin yaa. Aku sayang banget sama kamu tapi maaf sifat aku
+                selalu buat kamu marah atau bt sayangg.
+              </p>
+            </button>
+            <button
+              type="button"
+              class="mini-glass mini-glass-btn"
+              data-pop-card
+            >
+              <span class="mini-emoji" aria-hidden="true">💗</span>
+              <h3>Hadirmu</h3>
+              <p>
+                Kamu tau gakk, kehadiran kamu tuh selalu buat aku tenang sayangg
+                jadi kalau kamu lagi marah atau ga mood sama aku, aku jadi ga
+                mood ngapa-ngapain sayang.
+              </p>
+            </button>
+          </div>
+
+          <div class="stagger-item slide-actions">
+            <button type="button" class="btn-primary btn-shimmer btn-next">
+              <span>Lanjut</span>
+              <span class="arrow-icon" aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: Galeri Foto Kenangan (Polaroid Interaktif) -->
+      <section class="slide" data-slide="4" aria-hidden="true">
+        <div class="glass-card wide-card" data-tilt-card>
+          <h2 class="stagger-item slide-title">
+            Foto Yang Selalu Bikin Aku Kangen & Makin Suka Sama Kamu
+          </h2>
+
+          <p class="stagger-item slide-text compact-text">
+            Meski belum banyak foto bareng secara langsung, empat ini udah cukup
+            buat bikin aku senyum sendiri tiap kangen.
+          </p>
+
+          <div class="stagger-item polaroid-grid">
+            <button
+              type="button"
+              class="polaroid-card tilt-left"
+              data-photo-card
+              data-caption="Senyuman favoritku"
+            >
+              <span class="polaroid-tape" aria-hidden="true"></span>
+              <span class="polaroid-media">
+                <img
+                  src="assets/Foto2.jpeg"
+                  alt="Kenangan foto pertama"
+                  loading="lazy"
+                />
+                <span class="photo-placeholder" aria-hidden="true">
+                  <span class="placeholder-icon">📷</span>
+                  <span class="placeholder-text"
+                    >Taruh foto di<br /><code>assets/foto1.jpg</code></span
+                  >
+                </span>
+              </span>
+              <span class="polaroid-caption"
+                >Senyum yang nggak pernah bosan aku lihat</span
+              >
+            </button>
+
+            <button
+              type="button"
+              class="polaroid-card tilt-right"
+              data-photo-card
+              data-caption="Momen manis kita"
+            >
+              <span class="polaroid-tape" aria-hidden="true"></span>
+              <span class="polaroid-media">
+                <img
+                  src="assets/8426222986_121864768012064_1789666962069.png"
+                  alt="Kenangan foto kedua"
+                  loading="lazy"
+                />
+                <span class="photo-placeholder" aria-hidden="true">
+                  <span class="placeholder-icon">🌸</span>
+                  <span class="placeholder-text"
+                    >Taruh foto di<br /><code>assets/foto2.jpg</code></span
+                  >
+                </span>
+              </span>
+              <span class="polaroid-caption"
+                >Foto Lucu Kita Pas Main Roblox</span
+              >
+            </button>
+
+            <button
+              type="button"
+              class="polaroid-card tilt-slight-left"
+              data-photo-card
+              data-caption="Selalu rindu kamu"
+            >
+              <span class="polaroid-tape" aria-hidden="true"></span>
+              <span class="polaroid-media">
+                <img
+                  src="assets/Foto3.jpeg"
+                  alt="Kenangan foto ketiga"
+                  loading="lazy"
+                />
+                <span class="photo-placeholder" aria-hidden="true">
+                  <span class="placeholder-icon">💗</span>
+                  <span class="placeholder-text"
+                    >Taruh foto di<br /><code>assets/foto3.jpg</code></span
+                  >
+                </span>
+              </span>
+              <span class="polaroid-caption"
+                >Cantik bangett, ngga pernah gagal</span
+              >
+            </button>
+
+            <button
+              type="button"
+              class="polaroid-card tilt-slight-right"
+              data-photo-card
+              data-caption="Sampai ketemu lagi"
+            >
+              <span class="polaroid-tape" aria-hidden="true"></span>
+              <span class="polaroid-media">
+                <img
+                  src="assets/Foto5.jpeg"
+                  alt="Kenangan foto keempat"
+                  loading="lazy"
+                />
+                <span class="photo-placeholder" aria-hidden="true">
+                  <span class="placeholder-icon">✨</span>
+                  <span class="placeholder-text"
+                    >Taruh foto di<br /><code>assets/foto4.jpg</code></span
+                  >
+                </span>
+              </span>
+              <span class="polaroid-caption"
+                >Nanti kita tambah lagi bareng</span
+              >
+            </button>
+          </div>
+
+          <div class="stagger-item slide-actions">
+            <button type="button" class="btn-primary btn-shimmer btn-next">
+              <span>Lanjut</span>
+              <span class="arrow-icon" aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: Kartu Interaktif (3 Kartu Buat Kamu) -->
+      <section class="slide" data-slide="5" aria-hidden="true">
+        <div class="glass-card wide-card" data-tilt-card>
+          <h2 class="stagger-item slide-title">Tiga kartu Buat Kamu</h2>
+
+          <p class="stagger-item slide-text compact-text">
+            Sentuh kartu-kartunya sayangg
+          </p>
+
+          <div class="stagger-item flip-grid">
+            <button type="button" class="reveal-card" data-reveal-card>
+              <span class="reveal-front">Kalau kamu lelah</span>
+              <span class="reveal-back"
+                >Berhenti sebentar dan istirahat gapapa, sayang. Kamu ngga harus
+                selalu kuat setiap saat. Kamu udah lewatin banyak hal dan
+                berjuang hebat sampai di titik ini, dan aku bangga banget sama
+                kamu.</span
+              >
+            </button>
+
+            <button type="button" class="reveal-card" data-reveal-card>
+              <span class="reveal-front">Kalau kamu kangen</span>
+              <span class="reveal-back"
+                >Bilang aja sama aku, aku bakal selalu ada dan semepetin waktuku
+                buat kamu sayang.</span
+              >
+            </button>
+
+            <button type="button" class="reveal-card" data-reveal-card>
+              <span class="reveal-front">Saat Kamu Bahagia</span>
+              <span class="reveal-back"
+                >Tolong simpan senyum kamu lama-lama yaa be. Ngelihat kamu
+                tertawa lepas saat sama aku, aku ngerasa cukup dan selalu jadi
+                salah satu hal yang paling aku syukuri setiap harinya.</span
+              >
+            </button>
+          </div>
+
+          <div class="stagger-item slide-actions">
+            <button type="button" class="btn-primary btn-shimmer btn-next">
+              <span>Lanjut</span>
+              <span class="arrow-icon" aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: Voice Note Pintar -->
+      <section class="slide" data-slide="6" aria-hidden="true">
+        <div class="glass-card" data-tilt-card>
+          <h2 class="stagger-item slide-title">
+            Aku Mau Ucapin Sesuatu Buat Kamu
+          </h2>
+
+          <p class="stagger-item slide-text">
+            Karena kata-kata tertulis saja belum cukup untuk menampung semua
+            doaku hari ini, kurekam sedikit suara untuk menemanimu.
+          </p>
+
+          <div class="stagger-item voicenote-player" id="voiceNotePlayer">
+            <button
+              type="button"
+              class="vn-play-btn"
+              id="vnPlayBtn"
+              aria-label="Putar atau jeda pesan suara"
+            >
+              <svg
+                class="vn-icon-play"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path d="M8 5.14v14l11-7-11-7Z" />
+              </svg>
+              <svg
+                class="vn-icon-pause"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path d="M7 5h4v14H7V5Zm6 0h4v14h-4V5Z" />
+              </svg>
+            </button>
+
+            <div class="vn-body">
+              <div class="vn-waveform" id="vnWaveform" aria-hidden="true">
+                <span></span><span></span><span></span><span></span
+                ><span></span> <span></span><span></span><span></span
+                ><span></span><span></span> <span></span><span></span
+                ><span></span><span></span><span></span> <span></span
+                ><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span>
+              </div>
+              <div class="vn-meta">
+                <span class="vn-caption" id="vnStatusText"
+                  >Pesan Suara Untukmu</span
+                >
+                <span class="vn-time" id="vnTimeDisplay">00:00 / 00:00</span>
+              </div>
+              <div class="vn-progress-track" id="vnProgressTrack">
+                <div class="vn-progress-fill" id="vnProgressFill"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="stagger-item slide-actions">
+            <button type="button" class="btn-primary btn-shimmer btn-next">
+              <span>Lanjut</span>
+              <span class="arrow-icon" aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: Tiup Lilin Virtual -->
+      <section class="slide" data-slide="7" aria-hidden="true">
+        <div class="glass-card" data-tilt-card>
+          <h2 class="stagger-item slide-title">
+            Buat Satu Permohonan Di Hari Spesial kam Sayangg
+          </h2>
+
+          <p class="stagger-item slide-text compact-text">
+            Sebelum lanjut ucapin doa terbaik kamu dalam hati, entah itu
+            ketenangan, kelancaran, atau hal-hal baik yang sudah lama kamu
+            tunggu, teruss sentuh lilin ulang tahunnyaa.
+          </p>
+
+          <div class="stagger-item cake-stage">
+            <button
+              type="button"
+              class="cake-button"
+              id="cakeCandleBtn"
+              aria-label="Tiup lilin ulang tahun"
+            >
+              <div class="cake-wrapper" id="cakeWrapper">
+                <div class="candle">
+                  <div class="flame" id="candleFlame"></div>
+                  <div class="smoke" id="candleSmoke"></div>
+                </div>
+                <div class="cake-icing"></div>
+                <div class="cake-layer-top"></div>
+                <div class="cake-layer-bottom"></div>
+                <div class="cake-plate"></div>
+              </div>
+            </button>
+            <p class="wish-reveal" id="wishReveal">
+              Aamiin!! Lilinnya sudah padam. Semoga setiap doa baik yang baru
+              saja kamu ucapkan dijaga dan diwujudkan satu per satu di waktu
+              yang paling tepat. ✨
+            </p>
+            <button type="button" class="relight-btn" id="relightBtn">
+              Nyalakan Lilin Lagi
+            </button>
+          </div>
+
+          <div class="stagger-item slide-actions">
+            <button type="button" class="btn-primary btn-shimmer btn-next">
+              <span>Lanjut</span>
+              <span class="arrow-icon" aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: Doa-Doa Baik di Usia Baru -->
+      <section class="slide" data-slide="8" aria-hidden="true">
+        <div class="glass-card" data-tilt-card>
+          <h2 class="stagger-item slide-title">
+            Doa aku untuk Tahun Baru kamu
+          </h2>
+
+          <ul class="stagger-item wishes-list">
+            <li>
+              <span class="wish-dot" aria-hidden="true">✦</span>
+              <span
+                >Semoga hati kamu selalu dijaga dari hal-hal yang membuat kamu
+                sedih, ragu, atau merasa sendirian, bahkan saat dunia di
+                sekitarmu terasa ramai.</span
+              >
+            </li>
+            <li>
+              <span class="wish-dot" aria-hidden="true">✦</span>
+              <span
+                >Semoga setiap langkah, usaha, dan mimpi yang sedang kamu
+                perjuangkan sekarang diberi jalan yang mudah dan hasil yang
+                lebih baik dari yang kamu bayangkan.</span
+              >
+            </li>
+            <li>
+              <span class="wish-dot" aria-hidden="true">✦</span>
+              <span
+                >Semoga kamu selalu diberi kesehatan, banyak alasan kecil untuk
+                tertawa, dan hati yang lebih lembut untuk tidak terlalu keras
+                pada dirimu sendiri.</span
+              >
+            </li>
+            <li>
+              <span class="wish-dot" aria-hidden="true">✦</span>
+              <span
+                >Dan semoga, waktu membawa kita pada hari di mana kita bisa
+                merayakan ulang tahun berikutnya bersebelahan tanpa layar dan
+                tanpa jarak lagi.</span
+              >
+            </li>
+          </ul>
+
+          <div class="stagger-item slide-actions">
+            <button type="button" class="btn-primary btn-shimmer btn-next">
+              <span>Lanjut</span>
+              <span class="arrow-icon" aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: Sepucuk Surat -->
+      <section class="slide" data-slide="9" aria-hidden="true">
+        <div class="glass-card" data-tilt-card>
+          <h2 class="stagger-item slide-title">
+            Sedikit Surat Dari Aku Buat Kamu
+          </h2>
+
+          <div class="stagger-item letter-box">
+            <p>
+              Terima kasih banyak yaa sudah bertahan sejauh ini sama aku. Terima
+              kasih sudah tetap sabar, tetap mau mendengarkan cerita-cerita
+              random aku, dan masih memilih buat berjalan bareng meski kadang
+              aku cuma bisa buat kamu marah sama aku, kamu tetep mau sama aku.
+            </p>
+            <p>
+              Aku nggak pernah menganggap semua itu hal yang biasa. Kalau suatu
+              saat kamu merasa satu tahun ke belakang terasa berat atau
+              melelahkan, aku cuma mau kamu tahu kamu udah hebat banget karena
+              berhasil sampai di titik ini tanpa menyerah sama diri kamu
+              sendiri. Aku beruntung banget ketemu dan kenal sama kamu, kamu
+              adalah salah satu bagian terbaik yang bikin penantian ini nggak
+              pernah terasa sia-sia. Bertumbuhlah dengan tenang, nggak perlu
+              terburu-buru, dan jangan pernah ragu sama nilaimu sendiri. Apa pun
+              yang ada di depan nanti, aku akan selalu di sini mendukung,
+              menjaga, dan mendoakanmu, bahkan dari kejauhan.
+            </p>
+          </div>
+
+          <div class="stagger-item slide-actions">
+            <button type="button" class="btn-primary btn-shimmer btn-next">
+              <span>Lanjut</span>
+              <span class="arrow-icon" aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: Janji Hari Temu -->
+      <section class="slide" data-slide="10" aria-hidden="true">
+        <div class="glass-card" data-tilt-card>
+          <div class="stagger-item illustration-box">
+            <svg
+              class="plane-svg"
+              viewBox="0 0 120 70"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M12 52 Q 48 48, 66 32"
+                stroke="#f285a8"
+                stroke-width="2"
+                stroke-dasharray="4 4"
+                stroke-linecap="round"
+              />
+              <path d="M68 29 L106 16 L84 44 L76 34 L68 29 Z" fill="#ec658f" />
+              <path d="M76 34 L106 16 L80 39 L79 47 L76 34 Z" fill="#c9406b" />
+            </svg>
+          </div>
+
+          <h2 class="stagger-item slide-title">Nanti, Saat Kita Bertemu</h2>
+
+          <p class="stagger-item slide-text">
+            Nanti kalau kita ketemu, aku nggak mau buru-buru ke mana-mana. Aku
+            cuma pengen meluk kamu lama-lama, jalan santai berdua tanpa lihat
+            jam, dan dengerin cerita kamu secara langsung bukan lagi lewat layar
+            atau suara di telepon, lalu mengucapkan terima kasih karena udah
+            sabar nunggu sampai hari itu tiba. Makan bareng hal yang paling kamu
+            suka, foto-foto buat nambah kenangan baru, terus nikmatin waktu
+            sampai lupa kalau sebelumnya kita sempat jauh. Sampai hari itu
+            benar-benar datang, aku harap kita masih terus bersama dan jaga diri
+            kamu baik-baik di sana ya.
+          </p>
+
+          <div class="stagger-item slide-actions">
+            <button type="button" class="btn-primary btn-shimmer btn-next">
+              <span>Lanjut</span>
+              <span class="arrow-icon" aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 11: Penutup yang Berkesan (dengan Locket Foto Utama Opsional) -->
+      <section class="slide" data-slide="11" aria-hidden="true">
+        <div class="glass-card finale-card" data-tilt-card>
+          <div class="stagger-item hero-emblem">
+            <div class="gift-orb finale-orb locket-frame" id="finaleLocket">
+              <img
+                src="assets/foto-utama.jpg"
+                alt="Foto spesial kita"
+                class="locket-photo"
+              />
+              <svg
+                class="heart-svg pulse-heart locket-fallback"
+                viewBox="0 0 64 64"
+                fill="none"
+                aria-hidden="true"
+              >
+                <defs>
+                  <linearGradient
+                    id="finaleHeartGrad"
+                    x1="10"
+                    y1="10"
+                    x2="54"
+                    y2="54"
+                    gradientUnits="userSpaceOnUse"
+                  >
+                    <stop offset="0%" stop-color="#ff9ebb" />
+                    <stop offset="100%" stop-color="#db4475" />
+                  </linearGradient>
+                </defs>
+                <path
+                  d="M32 54.5C32 54.5 9 39.6 9 22.8C9 15.2 14.9 9.5 22 9.5C26.4 9.5 30.2 11.8 32 15.2C33.8 11.8 37.6 9.5 42 9.5C49.1 9.5 55 15.2 55 22.8C55 39.6 32 54.5 32 54.5Z"
+                  fill="url(#finaleHeartGrad)"
+                />
+              </svg>
+            </div>
+          </div>
+
+          <h1 class="stagger-item slide-title">
+            Selamat Ulang Tahun Sekali Lagi dan Selamat Bertumbuh, Sayanggg
+          </h1>
+
+          <p class="stagger-item slide-text">
+            Hari ini milik kamu sepenuhnya. Tersenyumlah yang paling lebar,
+            rayakan dirimu sendiri, nikmati setiap detiknya, makan hal-hal yang
+            paling kamu suka, istirahat yang cukup, dan rayakan dirimu sendiri
+            yang sudah begitu hebat bertahan sejauh ini. Kalau suatu saat dunia
+            terasa terlalu bising atau harimu sedang nggak mudah, ingat yaa
+            bahwa di tempat lain yang mungkin jauh dari jangkauan tanganmu
+            sekarang, selalu ada aku yang bangga, sayang, dan nggak pernah
+            berhenti sayang sama kamuu. Selamat ulang tahun sekali lagi, manusia
+            kesayangankuu, love u alwayss bebee.
+          </p>
+
+          <p class="stagger-item signature">
+            Dari aku yang selalu sayangg dan kangenn sama kamu🤍.
+          </p>
+
+          <div class="stagger-item slide-actions finale-actions">
+            <button
+              type="button"
+              class="btn-primary btn-shimmer"
+              id="sendHugBtn"
+            >
+              <span>Kirim Pelukan Jauh 🤍</span>
+            </button>
+            <button type="button" class="btn-secondary" id="restartBtn">
+              <span>Putar Ulang Cerita</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+    <script src="intro.js"></script>
+  </body>
+</html>
